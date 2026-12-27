@@ -184,7 +184,8 @@ void CVirtualHmd::GetWindowBounds(int32_t *pnX, int32_t *pnY, uint32_t *pnWidth,
 {
     *pnX = 0;
     *pnY = 0;
-    GetRecommendedRenderTargetSize(pnWidth, pnHeight);
+    *pnWidth = m_resolution.x;
+    *pnHeight = m_resolution.y;
 }
 
 bool CVirtualHmd::IsDisplayOnDesktop()
@@ -201,7 +202,8 @@ bool CVirtualHmd::IsDisplayRealDisplay()
 
 void CVirtualHmd::GetRecommendedRenderTargetSize(uint32_t *pnWidth, uint32_t *pnHeight)
 {
-    *pnWidth = m_resolution.x;
+    // Per eye, so half of the window like the viewport below
+    *pnWidth = m_resolution.x / 2U;
     *pnHeight = m_resolution.y;
 }
 
